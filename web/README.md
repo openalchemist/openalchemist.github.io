@@ -63,7 +63,8 @@ and sounds have to be checked by playing.
 
 ## Where things are
 
-The files, classes and methods keep the names they have in `../src`.
+The files, classes and methods keep the names they had in the C++ sources,
+in `src/` on the `master` branch. They were removed from this one.
 
 | C++                      | JavaScript                                     |
 |--------------------------|------------------------------------------------|

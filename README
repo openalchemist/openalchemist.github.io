@@ -1,45 +1,36 @@
-OpenAlchemist - Development version
------------------------------------
+OpenAlchemist - Web version
+---------------------------
 
-I) What OpenAlchemist needs ?
+A puzzle game: drop pairs of elements, gather three of them to create the next
+one. This branch is the port of the C++ / ClanLib 2.1 game to plain
+JavaScript. The original sources are on the `master` branch.
 
-OpenAlchemist is based on ClanLib 2.1. You must install it before compiling this game. You can find the last version of clanlib at: http://www.clanlib.org
+I) How to play
 
-You may have to edit the /etc/ld.so.conf and add to it "/etc/local/lib". Then run "ldconfig" as root.
+	web/start_server.sh
 
-You also need the "zip" program, in order to make skins archives.
+Then open http://localhost:8080/web/. See web/README.md for the keys, the
+touch gestures, the tests and the publication.
 
-II) How to compile/install it
+II) What is where
 
-There is two ways :
-	1 - Use GNU autotools
-	It's the classic chain "./configure && make && sudo make install".
-	See "INSTALL" for more informations
+	web/	the game
+	skins/	the three themes
+	data/	loading screen and logo
+	sounds/	sound effects
+	music/	music
 
-	2 - Use the custom Makefile
-	More simple, it's for local use (don't try make install). Usefull for developpers.
-	Just tip "make -f MyMakefile", and then "./openalchemist" to run the game.
-
-III) How to play with it
-
-After compiling, tip "openalchemist".
-
-IV) How to contact us
+III) How to contact us
 
 You can contact the coder at openalchemist (at) guillaumedelhumeau.com
 You can contact the graphist at guigozz (at) gmail.com
-Official website is : www.openalchemist.com
 
-V) Licensing
+IV) Licensing
 
 Code is protected by GNU GPL 2+ (see CODE-LICENSE)
 Graphics are protected by http://creativecommons.org/licenses/by-sa/2.0/fr/
+Music: "Cavern of Time" by Butterfly Tea, CC BY-NC-ND (see web/README.md)
 
-VI) Derivated projects
+V) Derivated projects
 
 If you want to make a derivated project with OpenAlchemist code or graphs, you can do it. But a message from you to show us your project will  be appreciated (we're curious :)).
-
-VII) Special Thanks
-
-Special thanks to silkut for his win32 port and MrPouit for his ubuntu packages.
-Also thanks to the ClanLib team.
