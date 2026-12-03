@@ -1,0 +1,10 @@
+{
+  "name": "openalchemist-web",
+  "private": true,
+  "type": "module",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "test": "node --test",
+    "start": "./start_server.sh"
+  }
+}

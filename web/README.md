@@ -1,0 +1,85 @@
+# OpenAlchemist, web version
+
+A port of the C++ / ClanLib 2.1 game to plain JavaScript: no build step and
+no dependency. It uses the skins, pictures and sounds of the original game,
+read from `../skins`, `../data`, `../sounds` and `../music`.
+
+## Play
+
+```bash
+./start_server.sh
+```
+
+Then open <http://localhost:8080/web/>. A server is needed: browsers don't
+load modules from `file://`. After a change, force the reload (Cmd+Shift+R)
+if the browser keeps an old file.
+
+| Action                   | Keys                |
+|--------------------------|---------------------|
+| Start                    | Space, Enter        |
+| Move, rotate, drop       | Left, Right, Up, Down |
+| Pause menu               | Escape              |
+| Undo                     | U, F5               |
+| Retry                    | R, F2               |
+| Options                  | O, F9               |
+| Skins                    | T, F10              |
+| Full screen              | F11                 |
+| Show the framerate       | F                   |
+
+The menus still show the function keys, as they are part of the pictures.
+Sounds start after the first key press or click.
+
+## Tests
+
+```bash
+node --test
+```
+
+They cover the rules (`Board`, `Player`) without a browser. Screens, skins
+and sounds have to be checked by playing.
+
+## Where things are
+
+The files, classes and methods keep the names they have in `../src`.
+
+| C++                      | JavaScript                                     |
+|--------------------------|------------------------------------------------|
+| ClanLib                  | `js/clanlib.js` (only the part the game uses)  |
+| `main.cpp`               | `js/main.js`                                   |
+| `Board`, `Player`, ...   | same name in `js/`                             |
+| `states/`                | `js/states/`                                   |
+| save files in `~/.openalchemist` | `localStorage`                         |
+
+Singletons are reached as before: `common_resources_get_instance()`,
+`pref_get_instance()`, `g_audio_manager`.
+
+## Differences with the C++ version
+
+Not ported:
+
+- `memory.cpp` (leak tracking), `IniFile` and `FrameRateCounter`;
+- `RecordGame` and `AntiCheatGame`, the unfinished drafts of 2010;
+- the "render" option (OpenGL, software...);
+- skins as zip files and user skins: the three skins are listed in
+  `SkinsManager.js`.
+
+Changed:
+
+- `Board.create_new_pieces` could loop forever on an occupied cell;
+- `Board.add_pieces` no longer writes outside the board when a column is full;
+- the scores move at once when the skin changes;
+- "Quit The Game" stops the game, a page can't close its tab;
+- letter shortcuts were added.
+
+Kept as they were, though they look like bugs:
+
+- after the first move of a game, the next pieces are always two of the first
+  element;
+- undo from the pause or game over menu stacks a second in-game state;
+- in `brushed` and `vectoriel`, the scores of the game over dialog overlap the
+  titles (only the `aqua` positions were updated in 2009);
+- in `combos.xml`, the glyph of the digit 8 points to the wrong place.
+
+## License
+
+Code: GNU GPL 2 or higher. Graphics by Antoine Morineau: CC BY-SA 2.0 FR.
