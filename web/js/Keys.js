@@ -5,7 +5,7 @@
 //  File        : Keys.js
 //  Description : Shortcuts. Letters were added next to the function keys,
 //                which are not handy on a Mac or in a browser.
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************

@@ -4,7 +4,7 @@
 //
 //  File        : DualChoiceItem.js
 //  Description : Yes or no
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************

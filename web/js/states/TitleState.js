@@ -4,7 +4,7 @@
 //
 //  File        : TitleState.js
 //  Description : Title screen and tutorial
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************

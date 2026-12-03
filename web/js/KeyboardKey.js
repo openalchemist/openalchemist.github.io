@@ -4,7 +4,7 @@
 //
 //  File        : KeyboardKey.js
 //  Description : A key which can be repeated when held
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************

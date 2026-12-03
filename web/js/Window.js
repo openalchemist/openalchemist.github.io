@@ -5,7 +5,7 @@
 //  File        : Window.js
 //  Description : The canvas : 800x600, scaled to the page, plus keyboard, mouse
 //                and touch screen
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************

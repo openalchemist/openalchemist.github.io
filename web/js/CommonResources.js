@@ -6,7 +6,7 @@
 //  Description : Singleton shared by the whole game. The player and the
 //                front layer are given to it by Application.js, which
 //                avoids circular imports.
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************

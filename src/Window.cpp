@@ -4,7 +4,7 @@
 //
 //  File        : Window.cpp
 //  Description : Window used to display game
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or +
 //
 // **********************************************************************

@@ -4,7 +4,7 @@
 //
 //  File        : SkinsManager.js
 //  Description : A browser can't list a directory : the skins are listed here
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************

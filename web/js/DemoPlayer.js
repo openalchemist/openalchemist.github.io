@@ -4,7 +4,7 @@
 //
 //  File        : DemoPlayer.js
 //  Description : Plays the moves of the title screen tutorial
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************

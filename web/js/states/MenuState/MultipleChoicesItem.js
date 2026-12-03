@@ -4,7 +4,7 @@
 //
 //  File        : MultipleChoicesItem.js
 //  Description : An option with a list of values
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************

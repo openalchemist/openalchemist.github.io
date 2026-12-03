@@ -4,7 +4,7 @@
 //
 //  File        : OptionsMenuState.js
 //  Description : The render target of the C++ version has no meaning in a browser
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************

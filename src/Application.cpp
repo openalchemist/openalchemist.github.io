@@ -4,7 +4,7 @@
 //
 //  File        : Application.cpp
 //  Description : Application main class
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************
@@ -191,7 +191,7 @@ void Application::_print_help()
 void Application::_print_license()
 {
 	std::cout << " * OpenAlchemist "<< get_version() << " -- License\n" << std::endl
-		<< " * Copyright (C) 2006,2009 Guillaume Delhumeau <guillaume.delhumeau at gmail.com>" << std::endl
+		<< " * Copyright (C) 2006,2009 Guillaume Delhumeau <openalchemist at guillaumedelhumeau.com>" << std::endl
 		<< " *"  << std::endl
 		<< " * This program is free software; you can redistribute it and/or modify " << std::endl
 		<< " * it under the terms of the GNU General Public License as published by" << std::endl

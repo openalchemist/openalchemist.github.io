@@ -8,7 +8,7 @@
 //                Playing : drag to the left or right to move, tap to rotate,
 //                swipe down to drop. Title : tap to start. The menus don't
 //                come here : a finger is used as a mouse.
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************

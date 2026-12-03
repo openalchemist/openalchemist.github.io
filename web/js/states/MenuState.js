@@ -4,7 +4,7 @@
 //
 //  File        : MenuState.js
 //  Description : Base class of the menus : appearing, selection, keys and mouse
-//  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
+//  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************
