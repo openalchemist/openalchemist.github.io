@@ -46,10 +46,6 @@ class AudioManager {
 		}
 	}
 
-	term() {
-		if (this._music) this._music.pause();
-	}
-
 	set_music_volume(volume) {
 		if (this._music) this._music.volume = volume;
 	}

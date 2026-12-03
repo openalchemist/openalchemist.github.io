@@ -68,7 +68,7 @@ Changed:
 - `Board.create_new_pieces` could loop forever on an occupied cell;
 - `Board.add_pieces` no longer writes outside the board when a column is full;
 - the scores move at once when the skin changes;
-- "Quit The Game" stops the game, a page can't close its tab;
+- "Quit The Game" was removed from the pause menu: a page can't close its tab;
 - letter shortcuts were added.
 
 Kept as they were, though they look like bugs:

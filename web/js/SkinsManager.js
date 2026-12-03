@@ -34,11 +34,6 @@ export class SkinsManager {
 		}
 	}
 
-	term() {
-		this._save_registred_skins();
-		this._skins = [];
-	}
-
 	set_skin_elements(element) {
 		const skin = common_resources_get_instance().skin;
 		for (const p_skin of this._skins) {

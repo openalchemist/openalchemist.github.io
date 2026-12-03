@@ -41,7 +41,6 @@ export class GameEngine {
 		this._window = new Window(GAME_WIDTH, GAME_HEIGHT);
 		this._p_loading_screen = null;
 		this._states_stack = [];
-		this._running = false;
 		this._skins_manager = new SkinsManager();
 		this._common_state = new CommonState();
 		this._ingame_state = new InGameState();
@@ -64,7 +63,6 @@ export class GameEngine {
 
 		// Fullscreen needs an action of the user, we always start in the page
 		p_pref.fullscreen = false;
-		this._running = true;
 
 		p_resources.init(this);
 		this._window.manage(canvas);
@@ -90,11 +88,6 @@ export class GameEngine {
 		await this.set_skin(p_pref.skin);
 	}
 
-	/** Terminate game engine */
-	term() {
-		this._skins_manager.term();
-	}
-
 	/** Main loop */
 	run() {
 		const p_resources = common_resources_get_instance();
@@ -103,10 +96,6 @@ export class GameEngine {
 		p_resources.player1.new_game();
 
 		const loop = () => {
-			if (!this._running) {
-				this.term();
-				return;
-			}
 			this._frame();
 			requestAnimationFrame(loop);
 		};
@@ -171,19 +160,6 @@ export class GameEngine {
 	_draw_loading_screen() {
 		this._window.prepare();
 		this._p_loading_screen.draw(this._window.get_gc());
-		this._window.display();
-	}
-
-	/** Stopping the game engine */
-	stop() {
-		this._running = false;
-		g_audio_manager.term();
-		this._window.prepare();
-		const gc = this._window.get_gc();
-		gc.fillStyle = "#fff";
-		gc.font = "24px sans-serif";
-		gc.textAlign = "center";
-		gc.fillText("Thanks for playing! Reload the page to play again.", GAME_WIDTH / 2, GAME_HEIGHT / 2);
 		this._window.display();
 	}
 

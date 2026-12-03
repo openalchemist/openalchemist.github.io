@@ -14,9 +14,8 @@ import { DualChoiceItem, CHOICE_LEFT } from "./MenuState/DualChoiceItem.js";
 import { CL_ResourceManager, CL_Sprite } from "../clanlib.js";
 import { CL_Integer_to_int } from "../misc.js";
 
-export const QUITMENU_EXIT = 0;
-export const QUITMENU_GIVE_UP = 1;
-export const QUITMENU_RETRY = 2;
+export const QUITMENU_GIVE_UP = 0;
+export const QUITMENU_RETRY = 1;
 
 export class QuitMenuState extends MenuState {
 
@@ -28,7 +27,6 @@ export class QuitMenuState extends MenuState {
 	load_gfx(gc, skin) {
 		const gfx = new CL_ResourceManager("menu_quit.xml", skin);
 
-		this._panel_exit = new CL_Sprite(gc, "menu_quit/dialog_panel/sprite_exit", gfx);
 		this._panel_give_up = new CL_Sprite(gc, "menu_quit/dialog_panel/sprite_giveup", gfx);
 		this._panel_retry = new CL_Sprite(gc, "menu_quit/dialog_panel/sprite_retry", gfx);
 
@@ -48,9 +46,6 @@ export class QuitMenuState extends MenuState {
 		const p_resources = this._p_common_resources;
 		if (CHOICE_LEFT == this._choice_item.get_selection()) {
 			switch (this._action) {
-			case QUITMENU_EXIT:
-				p_resources.p_engine.stop();
-				break;
 			case QUITMENU_GIVE_UP:
 				p_resources.p_engine.stop_current_state();
 				p_resources.p_engine.set_state_title();
@@ -67,6 +62,6 @@ export class QuitMenuState extends MenuState {
 
 	set_action(action) {
 		this._action = action;
-		this._background = [this._panel_exit, this._panel_give_up, this._panel_retry][action];
+		this._background = [this._panel_give_up, this._panel_retry][action];
 	}
 }
