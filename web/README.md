@@ -106,3 +106,9 @@ Kept as they were, though they look like bugs:
 ## License
 
 Code: GNU GPL 2 or higher. Graphics by Antoine Morineau: CC BY-SA 2.0 FR.
+
+Music: [Cavern of Time](https://www.jamendo.com/track/1460695/cavern-of-time)
+by Butterfly Tea (Light Elves Music), shown as CC BY-NC-ND on Jamendo (read on
+2026-12-03). It is not covered by the GPL: it must stay credited, unmodified
+and out of any commercial use. The same track is "all rights reserved" on
+SoundCloud, and the file of the game is an older version (2009).
