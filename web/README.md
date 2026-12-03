@@ -1,5 +1,7 @@
 # OpenAlchemist, web version
 
+**▶ [Play OpenAlchemist](https://gdelhumeau.github.io/openalchemist/)**
+
 > [!IMPORTANT]
 > **This web version was ported by an LLM.** The JavaScript code, its tests and
 > its documentation were written by Claude Sonnet 5.5, a large language model
