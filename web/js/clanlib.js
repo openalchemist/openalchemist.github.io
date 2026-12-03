@@ -160,7 +160,8 @@ export class CL_Sprite {
 	constructor(gc, resource_name, p_gfx) {
 		this.frames = p_gfx.get_frames(resource_name);
 		const animation = p_gfx.find(resource_name).getElementsByTagName("animation")[0];
-		this.speed = animation ? Number(animation.getAttribute("speed")) : 60;
+		// A missing speed must not give 0 : update() would never end
+		this.speed = Number(animation?.getAttribute("speed")) || 60;
 		this.loop = true;
 		this.alpha = 1;
 		this.restart();
