@@ -27,6 +27,7 @@ class AudioManager {
 		this._sounds = [];
 		this._paused = [];
 		this._sounds_volume = 1;
+		this._is_unlocked = false;
 	}
 
 	init() {
@@ -44,6 +45,23 @@ class AudioManager {
 		if (this._music && this._music.paused) {
 			this._music.play().catch(() => {});
 		}
+	}
+
+	/**
+	* Phones only let a sound play once it has been started by a finger : each
+	* one is started silently, the first time.
+	*/
+	unlock() {
+		this.start_music();
+		if (this._is_unlocked) return;
+		this._is_unlocked = true;
+		this._sounds.forEach((sound) => {
+			sound.muted = true;
+			sound.play()
+				.then(() => { sound.pause(); sound.currentTime = 0; })
+				.catch(() => { this._is_unlocked = false; })
+				.finally(() => { sound.muted = false; });
+		});
 	}
 
 	set_music_volume(volume) {

@@ -3,12 +3,71 @@ html, body {
     height: 100%;
     background: #000;
     overflow: hidden;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }
 
 #game {
     display: block;
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     outline: none;
     touch-action: none;
+}
+
+#pause, #touch-help, #rotate-hint, #credits {
+    display: none;
+    position: fixed;
+    margin: 0;
+    color: #ddd;
+    font: 12px/1.5 sans-serif;
+    text-align: center;
+}
+
+#pause {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    width: 44px;
+    height: 44px;
+    border: 1px solid #888;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    touch-action: manipulation;
+}
+
+#credits, #rotate-hint, #touch-help {
+    left: 0;
+    right: 0;
+    text-shadow: 0 0 3px #000, 0 0 3px #000;
+    pointer-events: none;
+}
+
+#credits { bottom: max(4px, env(safe-area-inset-bottom)); font-size: 10px; }
+#credits a { color: inherit; pointer-events: auto; }
+body[data-mode="title"] #credits { display: block; }
+
+/* Touch screens */
+@media (pointer: coarse) {
+    body[data-mode="play"] #pause, body[data-mode="title"] #pause, body[data-mode="menu"] #pause {
+        display: block;
+    }
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+    body[data-mode="title"] #touch-help { display: block; top: 12%; font-size: 15px; }
+    #rotate-hint { display: block; bottom: 12%; }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+    /* In the black band on the left of the board */
+    body[data-mode="title"] #touch-help {
+        display: block;
+        top: 35%;
+        right: auto;
+        width: calc((100vw - 133.34vh) / 2);
+        overflow: hidden;
+    }
 }

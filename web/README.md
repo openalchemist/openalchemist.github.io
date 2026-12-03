@@ -27,7 +27,30 @@ if the browser keeps an old file.
 | Show the framerate       | F                   |
 
 The menus still show the function keys, as they are part of the pictures.
-Sounds start after the first key press or click.
+Sounds start after the first key press, click or tap.
+
+On a touch screen:
+
+| Action        | Gesture                                |
+|---------------|----------------------------------------|
+| Start         | Tap                                    |
+| Move          | Drag left or right, one column at once |
+| Rotate        | Tap                                    |
+| Drop          | Swipe down                             |
+| Menu, back    | The round button in the corner         |
+| In the menus  | Tap, as with a mouse                   |
+
+`TouchControls.js` turns the gestures into key presses, so `Player` and the
+states are the same with a keyboard or a finger. The board keeps its 800x600
+shape: it is bigger with the phone turned on its side. A portrait layout would
+need new positions in the three skins.
+
+## Publish on GitHub Pages
+
+In the repository settings on GitHub: *Pages*, *Deploy from a branch*, choose
+`web-rewrite` and the root folder. The whole branch is served, because the game
+reads the folders of the original one; `index.html` at the root leads to
+`web/`, and `.nojekyll` asks GitHub to serve the files as they are.
 
 ## Tests
 

@@ -2,13 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>OpenAlchemist</title>
     <link rel="icon" href="../data/logo.png" />
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
     <canvas id="game" width="800" height="600" tabindex="0"></canvas>
+    <button id="pause" type="button" aria-label="Menu">&#10073;&#10073;</button>
+    <p id="touch-help">
+        Tap to start<br />
+        Drag to move, tap to rotate, swipe down to drop
+    </p>
+    <p id="rotate-hint">Turn your phone for a bigger board</p>
+    <p id="credits">
+        Code: Guillaume Delhumeau, <a href="../CODE-LICENSE">GPL 2+</a> &middot;
+        Graphics: Antoine Morineau,
+        <a href="https://creativecommons.org/licenses/by-sa/2.0/fr/">CC BY-SA 2.0 FR</a>
+    </p>
     <script type="module" src="js/main.js"></script>
 </body>
 </html>

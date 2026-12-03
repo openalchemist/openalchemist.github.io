@@ -25,6 +25,7 @@ import { SkinsMenuState } from "./states/SkinsMenuState.js";
 import { OptionsMenuState } from "./states/OptionsMenuState.js";
 import { TitleState } from "./states/TitleState.js";
 import { QuitMenuState } from "./states/QuitMenuState.js";
+import { TOUCH_MODE_PLAY, TOUCH_MODE_TITLE, TOUCH_MODE_MENU } from "./TouchControls.js";
 
 export const GAME_WIDTH = 800;
 export const GAME_HEIGHT = 600;
@@ -120,6 +121,11 @@ export class GameEngine {
 			return;
 		}
 
+		const mode = this.get_touch_mode();
+		this._window.update_touch(mode);
+		// The style of the page depends on the screen shown
+		document.body.dataset.mode = mode;
+
 		this._window.prepare();
 		const gc = this._window.get_gc();
 
@@ -161,6 +167,14 @@ export class GameEngine {
 		this._window.prepare();
 		this._p_loading_screen.draw(this._window.get_gc());
 		this._window.display();
+	}
+
+	/** What a finger does on the current screen */
+	get_touch_mode() {
+		if (this._p_loading_screen) return TOUCH_MODE_MENU;
+		if (this._current_state() == this._ingame_state) return TOUCH_MODE_PLAY;
+		if (this._current_state() == this._title_state) return TOUCH_MODE_TITLE;
+		return TOUCH_MODE_MENU;
 	}
 
 	/** Set current state to title state */

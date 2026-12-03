@@ -3,13 +3,15 @@
 //                        ---------------------
 //
 //  File        : Window.js
-//  Description : The canvas : 800x600, scaled to the page, plus keyboard and mouse
+//  Description : The canvas : 800x600, scaled to the page, plus keyboard, mouse
+//                and touch screen
 //  Author      : Guillaume Delhumeau <guillaume.delhumeau@gmail.com>
 //  License     : GNU General Public License 2 or higher
 //
 // **********************************************************************
 
-import { CL_InputContext, CL_MOUSE_LEFT } from "./clanlib.js";
+import { CL_InputContext, CL_MOUSE_LEFT, CL_KEY_ESCAPE } from "./clanlib.js";
+import { TouchControls, TOUCH_MODE_MENU } from "./TouchControls.js";
 import { common_resources_get_instance } from "./CommonResources.js";
 import { g_audio_manager } from "./AudioManager.js";
 
@@ -31,6 +33,7 @@ export class Window {
 		this._dx = 0;
 		this._dy = 0;
 		this._ic = new CL_InputContext();
+		this._touch = new TouchControls();
 	}
 
 	manage(canvas) {
@@ -39,6 +42,7 @@ export class Window {
 		const p_common_resources = common_resources_get_instance();
 		p_common_resources.p_gc = this._gc;
 		this._connect_events();
+		this._connect_pause_button(document.getElementById("pause"));
 		canvas.focus();
 	}
 
@@ -66,13 +70,51 @@ export class Window {
 			keyboard.release_all();
 			mouse.release_all();
 		});
-		this._canvas.addEventListener("pointermove", move);
+		// A finger makes gestures while playing, and is a mouse in the menus
+		const mode = () => common_resources_get_instance().p_engine.get_touch_mode();
+		const is_gesture = (e) => e.pointerType != "mouse" && mode() != TOUCH_MODE_MENU;
+
+		this._canvas.addEventListener("pointermove", (e) => {
+			if (e.pointerType != "mouse") this._touch.move(e.pointerId, e.offsetX, e.offsetY);
+			if (!is_gesture(e)) move(e);
+		});
 		this._canvas.addEventListener("pointerdown", (e) => {
-			move(e);
-			if (e.button == 0) mouse.press(CL_MOUSE_LEFT);
+			if (is_gesture(e)) {
+				const column = common_resources_get_instance().pieces_width * this._scale;
+				this._touch.down(e.pointerId, e.offsetX, e.offsetY, mode(), column);
+			} else {
+				move(e);
+				if (e.button == 0) mouse.press(CL_MOUSE_LEFT);
+			}
 			g_audio_manager.start_music();
 		});
-		window.addEventListener("pointerup", () => mouse.release(CL_MOUSE_LEFT));
+		window.addEventListener("pointerup", (e) => {
+			if (e.pointerType != "mouse") {
+				this._touch.up(e.pointerId, e.offsetX, e.offsetY);
+				// On phones, sounds are allowed when the finger leaves the screen
+				g_audio_manager.unlock();
+			}
+			mouse.release(CL_MOUSE_LEFT);
+		});
+		window.addEventListener("pointercancel", (e) => {
+			this._touch.cancel(e.pointerId);
+			mouse.release(CL_MOUSE_LEFT);
+		});
+	}
+
+	/** A button of the page, shown on touch screens, which acts as Escape */
+	_connect_pause_button(button) {
+		button.addEventListener("click", () => {
+			const p_engine = common_resources_get_instance().p_engine;
+			this._touch.request(CL_KEY_ESCAPE, p_engine.get_touch_mode());
+			g_audio_manager.unlock();
+			button.blur();
+		});
+	}
+
+	/** Press the keys asked with the touch screen */
+	update_touch(mode) {
+		this._touch.update(this._ic.get_keyboard(), mode);
 	}
 
 	/** Clear the screen and fit the game in it */
