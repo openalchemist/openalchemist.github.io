@@ -1,5 +1,17 @@
 # OpenAlchemist, web version
 
+> [!IMPORTANT]
+> **This web version was ported by an LLM.** The JavaScript code, its tests and
+> its documentation were written by Claude Sonnet 5.5, a large language model
+> by Anthropic, in Claude Code, at the request of Guillaume Delhumeau (December
+> 2026). This includes what the original game didn't have, such as the touch
+> controls.
+>
+> The original game is human work: the C++ code and the design by Guillaume
+> Delhumeau, the graphics by Antoine Morineau. The music is by Butterfly Tea.
+> The `Author` line at the top of the JavaScript files names the author of the
+> original game, not who typed the port.
+
 A port of the C++ / ClanLib 2.1 game to plain JavaScript: no build step and
 no dependency. It uses the skins, pictures and sounds of the original game,
 read from `../skins`, `../data`, `../sounds` and `../music`.
