@@ -1,6 +1,6 @@
 # OpenAlchemist, web version
 
-**▶ [Play OpenAlchemist](https://gdelhumeau.github.io/openalchemist/)**
+**▶ [Play OpenAlchemist online](https://gdelhumeau.github.io/openalchemist/)**
 
 > [!IMPORTANT]
 > **This web version was ported by an LLM.** The JavaScript code, its tests and

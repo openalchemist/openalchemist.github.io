@@ -1,6 +1,6 @@
 # OpenAlchemist, web version
 
-## ▶ [Play OpenAlchemist](https://gdelhumeau.github.io/openalchemist/)
+## ▶ [Play OpenAlchemist online](https://gdelhumeau.github.io/openalchemist/)
 
 In the browser of a computer or of a phone, nothing to install.
 
