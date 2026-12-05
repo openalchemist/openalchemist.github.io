@@ -5,10 +5,9 @@
 In the browser of a computer or of a phone, nothing to install.
 
 > [!IMPORTANT]
-> **This web version was ported by an LLM.** The JavaScript code, its tests and
-> its documentation were written by Claude Sonnet 5.5, a large language model
-> by Anthropic, in Claude Code, at the request of Guillaume Delhumeau (December
-> 2026).
+> **This web version was ported by an LLM** (large language model): it wrote the
+> JavaScript code, its tests and its documentation (December 2026), at the
+> request of Guillaume Delhumeau.
 >
 > The original game is human work: the C++ code and the design by Guillaume
 > Delhumeau, the graphics by Antoine Morineau. The music is by Butterfly Tea.
