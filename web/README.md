@@ -1,6 +1,6 @@
 # OpenAlchemist, web version
 
-**▶ [Play OpenAlchemist online](https://gdelhumeau.github.io/openalchemist/)**
+**▶ [Play OpenAlchemist online](https://openalchemist.github.io/site/play.html)**
 
 > [!IMPORTANT]
 > **This web version was ported by an LLM** (large language model): it wrote the
@@ -63,7 +63,7 @@ need new positions in the three skins.
 In the repository settings on GitHub: *Pages*, *Deploy from a branch*, choose
 `web-rewrite` and the root folder. The whole branch is served, because the game
 reads the folders of the original one; `index.html` at the root leads to
-`web/`, and `.nojekyll` asks GitHub to serve the files as they are.
+the website in `site/`, which shows the game of `web/` in a frame, and `.nojekyll` asks GitHub to serve the files as they are.
 
 ## Tests
 

@@ -1,6 +1,6 @@
 # OpenAlchemist, web version
 
-## ▶ [Play OpenAlchemist online](https://gdelhumeau.github.io/openalchemist/)
+## ▶ [Play OpenAlchemist online](https://openalchemist.github.io/site/play.html)
 
 In the browser of a computer or of a phone, nothing to install.
 
@@ -32,6 +32,7 @@ the keys, the touch gestures, the tests and the publication.
 | Folder    | Content                  |
 |-----------|--------------------------|
 | `web/`    | the game                 |
+| `site/`   | the website              |
 | `skins/`  | the three themes         |
 | `data/`   | loading screen and logo  |
 | `sounds/` | sound effects            |
