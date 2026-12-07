@@ -39,7 +39,8 @@ export function load_image(url) {
 }
 
 async function load_xml(url, optional) {
-	const response = await fetch(url);
+	// The layout of a skin must not come from an outdated cache
+	const response = await fetch(url, { cache: "no-cache" });
 	if (!response.ok) {
 		if (optional) return null;
 		throw new Error("Can't load " + url);
