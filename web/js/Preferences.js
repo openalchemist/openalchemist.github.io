@@ -27,8 +27,8 @@ class Preferences {
 	}
 
 	_set_default() {
-		this.sound_level = 100;
-		this.music_level = 100;
+		this.sound_level = 30;
+		this.music_level = 30;
 		this.fullscreen = false;
 		this.colorblind = false;
 		this.skin = get_skins_path() + "/aqua";
