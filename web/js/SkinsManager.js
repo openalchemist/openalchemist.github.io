@@ -22,12 +22,12 @@ export class SkinsManager {
 		this._skins = [];
 	}
 
-	async init() {
+	async init(on_progression) {
 		const gc = common_resources_get_instance().p_gc;
 		const unlocked = storage.read("skins-" + get_version(), {});
-		for (const name of SKINS) {
-			const filename = get_skins_path() + "/" + name;
-			await CL_VirtualFileSystem.load(filename);
+		const filenames = SKINS.map((name) => get_skins_path() + "/" + name);
+		await CL_VirtualFileSystem.load_all(filenames, on_progression);
+		for (const filename of filenames) {
 			const p_skin = new Skin(filename, gc);
 			if (unlocked[filename]) p_skin.set_unlocked_elements(unlocked[filename]);
 			this._skins.push(p_skin);

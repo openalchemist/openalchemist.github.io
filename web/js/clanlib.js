@@ -82,6 +82,13 @@ export const CL_VirtualFileSystem = {
 		return skin;
 	},
 
+	/** Load several skins, with one progression from 0 to 1 for all of them */
+	async load_all(paths, on_progression = () => {}) {
+		for (const [i, path] of paths.entries()) {
+			await this.load(path, (progression) => on_progression((i + progression) / paths.length));
+		}
+	},
+
 	get(path) {
 		const skin = skins_cache.get(path);
 		if (!skin) throw new Error("Skin not loaded: " + path);

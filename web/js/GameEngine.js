@@ -77,7 +77,7 @@ export class GameEngine {
 		await this._p_loading_screen.init();
 		this._draw_loading_screen();
 
-		await this._skins_manager.init();
+		await this._skins_manager.init((progression) => this._show_progression(progression));
 		this._common_state.init();
 		this._ingame_state.init();
 		this._gameover_state.init();
@@ -162,6 +162,13 @@ export class GameEngine {
 			this._frames = 0;
 			this._fps_time = now;
 		}
+	}
+
+	/** Move the bar of the loading screen, even before the main loop runs */
+	_show_progression(progression) {
+		if (!this._p_loading_screen) return;
+		this._p_loading_screen.set_progression(progression);
+		this._draw_loading_screen();
 	}
 
 	_draw_loading_screen() {
@@ -277,10 +284,7 @@ export class GameEngine {
 		}
 
 		try {
-			await CL_VirtualFileSystem.load(skin, (progression) => {
-				this._p_loading_screen?.set_progression(progression);
-				this._p_loading_screen?.draw(this._window.get_gc());
-			});
+			await CL_VirtualFileSystem.load(skin, (progression) => this._show_progression(progression));
 		} catch (err) {
 			console.error("Skin error in " + skin, err);
 			const default_skin = get_skins_path() + "/aqua";
