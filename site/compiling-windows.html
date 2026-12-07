@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>How to compile OpenAlchemist on Windows</title>
+	<meta name="description" content="OpenAlchemist, a free and open source puzzle game." />
+	<link rel="stylesheet" href="style.css" />
+	<link rel="icon" type="image/png" href="img/favicon.png" />
+</head>
+<body>
+<div id="page">
+
+<header>
+	<h1><a href="index.html"><img src="img/logo.png" alt="OpenAlchemist!" width="740" height="237" /></a></h1>
+</header>
+
+<nav id="menu" aria-label="Menu">
+	<ul>
+		<li><a href="index.html">Home</a></li>
+		<li><a href="play.html">Play</a></li>
+		<li><a href="screenshots.html">Screenshots</a></li>
+		<li><a href="downloads.html">Downloads</a></li>
+		<li class="current" aria-current="page"><a href="docs.html">Docs</a></li>
+		<li><a href="about.html">About</a></li>
+	</ul>
+	<div id="menu-separator"></div>
+</nav>
+
+<main class="content">
+<h2>Documentation</h2>
+<h3>How to compile OpenAlchemist on Windows</h3>
+
+<h4>Get DirectX 9 SDK</h4>
+<p>You need the DirectX 9 SDK to compile OpenAlchemist. Get it from <a href="http://www.microsoft.com/downloads/en/details.aspx?FamilyID=b66e14b8-8505-4b17-bf80-edb2df5abad4&amp;displaylang=en">the Microsoft website</a>.</p>
+
+<h4>Get ClanLib</h4>
+<p><a href="http://www.clanlib.org">ClanLib</a> is the framework which OpenAlchemist uses. You first need to get it and install it.</p>
+
+<h4>Get the sources</h4>
+<ol>
+	<li>First, get the sources from the <a href="downloads.html">downloads page</a> or from <a href="https://github.com/openalchemist/openalchemist.github.io">the Git repository</a>.</li>
+	<li>Then, open the file <code>OpenAlchemist.vcproj</code> with Visual Studio (I personnaly use Visual Studio 2008).</li>
+	<li>Go to <code>"Project &gt; OpenAlchemist Propreties"</code>.</li>
+	<li>Select the "Debug" configuration.</li>
+	<li>In the dialog, go to <code>"Configuration Propreties &gt; C/C++"</code>. This should look like this: <br/><a href="img/doc/visual_include_dialog.png"><img src="img/doc/visual_include_dialog_small.png" alt="Screenshot of the Visual Studio Dialog" /></a>.</li>
+	<li>Changes the <code>"Additionnal Include Directories"</code>, you should see this dialog: <br/><img src="img/doc/visual_include_dialog2.png" alt="Screenshot of the Visual Studio Dialog" /></li>
+	<li>Add the path where you have installed the Clanlib includes. For example, mine is <code>C:\Clanlib\ClanLib-VC9Precompiled-static-mt-2.1.1\include</code>.</li>
+	<li>Now, go to <code>"Configuration Propreties &gt; Linker"</code>. This should look like this: <br/><a href="img/doc/visual_linker_dialog.png"><img src="img/doc/visual_linker_dialog_small.png" alt="Screenshot of the Visual Studio Dialog" /></a>.</li>
+	<li>Changes the <code>"Additionnal Librairies Directories"</code>, you should see this dialog: <br/><img src="img/doc/visual_linker_dialog2.png" alt="Screenshot of the Visual Studio Dialog" /></li>
+	<li>Add the path where you have installed the Clanlib libs and the DirectX SDK.<br />For example, mines are: 
+<pre>C:\Clanlib\all-2.0-external-libs-msvc90\lib
+C:\Clanlib\ClanLib-VC9Precompiled-static-mt-2.1.1\lib
+C:\Program Files (x86)\Microsoft DirectX SDK (August 2009)\Lib\x86</pre></li>
+	<li>Select the "Release" configuration.</li>
+	<li>Changes includes and libs directories as before (go back to point 5).</li>
+</ol>
+
+<h4>Make the skin zip files</h4>
+<p>In the <code>skins</code> folder, you have to make a zip archive of each folder (<code>aqua</code>, <code>brushed</code> and <code>vectoriel</code>), but you have to managed that xml files (for example <code>general.xml</code>) are in the root folder inside the archive. The easier way to do it is to launch the <code>makezips.py</code> script. You need to install <a href="http://www.python.org">Python</a> to use this script. Otherwise, if you are not compiling the SVN version, you can get the zip files from the standard <a href="downloads.html">OpenAlchemist downloads</a>, and just paste them into the <code>skins</code> folder.</p>
+
+<h4>You win!</h4>
+<p>Now, you can build and execute the project!</p>
+<p class="center"><img src="img/doc/win.jpg" alt="Screenshot of the game" /></p>
+</main>
+<div id="content-bottom"></div>
+
+<footer>
+	<p>OpenAlchemist - Website by Keph &amp; guigoz</p>
+</footer>
+
+</div>
+</body>
+</html>

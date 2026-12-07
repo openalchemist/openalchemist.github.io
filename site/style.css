@@ -1,0 +1,65 @@
+/* Look of the old openalchemist.com, made to fit small screens */
+body {
+	margin: 0;
+	background: #e5ecfc url(img/background.png) repeat-x;
+	font-family: Verdana, sans-serif;
+}
+img { border: 0; max-width: 100%; height: auto; }
+#page { width: 743px; max-width: 100%; box-sizing: content-box; margin: auto; padding: 10px; background: #abc0f9; }
+h1 { margin: 0; line-height: 0; }
+/* A smaller banner, to keep the whole game on screen */
+.play h1 { text-align: center; }
+.play h1 img { width: 370px; }
+.play main { padding-top: 12px; }
+h2, h3, h4 { color: #461f00; }
+code, pre { background: #fff; }
+pre { overflow-x: auto; }
+kbd { background: #fff; border: 1px solid #99a; border-radius: 3px; padding: 0 4px; font-size: 0.9em; }
+
+#menu { background: url(img/menu-back.png) no-repeat; height: 60px; }
+#menu ul { display: flex; margin: 0; padding: 0; list-style: none; }
+#menu li { position: relative; z-index: 10; width: 120px; height: 50px; margin-left: 3px; background: url(img/onglet.png); }
+#menu li.current { z-index: 100; background-image: url(img/onglet-actif.png); }
+#menu a { display: block; line-height: 50px; text-align: center; text-decoration: none; color: #000; }
+#menu a:hover { color: #00f; }
+#menu-separator { position: relative; z-index: 70; top: -4px; height: 8px; background: url(img/menu-top.gif) no-repeat; }
+
+main { display: flow-root; width: 700px; padding: 20px; line-height: 1.8em; background: url(img/content-back.gif) repeat-y; }
+#content-bottom { height: 8px; width: 740px; background: url(img/content-bottom.gif); }
+.center { text-align: center; }
+.note { font-size: 0.8em; color: #555; text-align: center; }
+
+.button { display: inline-block; padding: 6px 18px; border: 1px solid #461f00; border-radius: 6px; background: #fff;
+	color: #461f00; font: bold 1em Verdana, sans-serif; text-decoration: none; cursor: pointer; }
+.button:hover { background: #e5ecfc; }
+
+iframe#game { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; background: #000; }
+
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 60px; }
+figure { margin: 0; width: 250px; text-align: center; }
+
+table.controls { border-collapse: collapse; width: 100%; background: #fff; }
+.controls th, .controls td { border: 1px solid #abc0f9; padding: 2px 10px; text-align: left; }
+.authors { width: 100%; background: #fff; }
+.authors th, .authors td { padding: 10px; }
+.authors img { max-width: none; }
+.touch { display: none; }
+@media (pointer: coarse) {
+	.keys { display: none; }
+	.touch { display: block; }
+}
+
+footer { text-align: center; font-size: 0.7em; }
+
+@media (max-width: 762px) {
+	#page { box-sizing: border-box; }
+	#menu { height: auto; background: none; }
+	#menu ul { flex-wrap: wrap; gap: 4px; justify-content: center; }
+	#menu li, #menu li.current { width: 30%; height: 40px; margin: 0; background: #e5ecfc; border-radius: 6px; }
+	#menu li.current { background: #fff; font-weight: bold; }
+	#menu a { line-height: 40px; }
+	#menu-separator, #content-bottom { display: none; }
+	main { width: auto; margin-top: 8px; padding: 12px; background: #fff; overflow-wrap: anywhere; }
+	table.controls { font-size: 0.8em; }
+	.controls th, .controls td { padding: 2px 5px; }
+}
