@@ -97,6 +97,8 @@ Not ported:
 - `memory.cpp` (leak tracking), `IniFile` and `FrameRateCounter`;
 - `RecordGame` and `AntiCheatGame`, the unfinished drafts of 2010;
 - the "render" option (OpenGL, software...);
+- the "max framerate" option: the browser already paces the game, which is
+  capped at 60 images per second;
 - skins as zip files and user skins: the three skins are listed in
   `SkinsManager.js`.
 

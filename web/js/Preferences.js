@@ -27,7 +27,6 @@ class Preferences {
 	}
 
 	_set_default() {
-		this.maxfps = 60;
 		this.sound_level = 100;
 		this.music_level = 100;
 		this.fullscreen = false;

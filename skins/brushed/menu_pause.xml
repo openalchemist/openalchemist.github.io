@@ -92,7 +92,7 @@
 			</sprite>
 			
 			<integer name="top" value="300" />
-			<integer name="left" value="100" />
+			<integer name="left" value="80" />
 			
 		</section>
 		

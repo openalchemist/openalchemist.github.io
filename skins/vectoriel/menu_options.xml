@@ -65,8 +65,8 @@
 				
 			</sprite>
 			
-			<integer name="top" value="170" />
-			<integer name="left" value="65" />
+			<integer name="top" value="180" />
+			<integer name="left" value="60" />
 			
 		</section>
 		
@@ -134,8 +134,8 @@
 				
 			</sprite>
 			
-			<integer name="top" value="270" />
-			<integer name="left" value="65" />
+			<integer name="top" value="235" />
+			<integer name="left" value="60" />
 			
 		</section>
 		
@@ -155,7 +155,7 @@
 				
 			</sprite>
 			
-			<integer name="top" value="320" />
+			<integer name="top" value="290" />
 			<integer name="left" value="60" />
 			
 		</section>
@@ -171,7 +171,7 @@
 				
 			</sprite>
 			
-			<integer name="top" value="370" />
+			<integer name="top" value="345" />
 			<integer name="left" value="60" />
 			
 		</section>
@@ -187,7 +187,7 @@
 				
 			</sprite>
 			
-			<integer name="top" value="420" />
+			<integer name="top" value="400" />
 			<integer name="left" value="60" />
 			
 			

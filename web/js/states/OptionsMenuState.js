@@ -3,7 +3,8 @@
 //                        ---------------------
 //
 //  File        : OptionsMenuState.js
-//  Description : The render target of the C++ version has no meaning in a browser
+//  Description : The render target and the framerate limit of the C++ version
+//                have no meaning in a browser
 //  Author      : Guillaume Delhumeau <openalchemist@guillaumedelhumeau.com>
 //  License     : GNU General Public License 2 or higher
 //
@@ -17,23 +18,20 @@ import { CL_Integer_to_int, to_string } from "../misc.js";
 import { pref_get_instance } from "../Preferences.js";
 import { g_audio_manager } from "../AudioManager.js";
 
-const OPTIONS_ITEM_QUIT = 5;
+const OPTIONS_ITEM_QUIT = 4;
 
 const ITEM_NO = 0;
 const ITEM_YES = 1;
-
-const FRAMERATES = [30, 40, 50, 60, 80, 100, 1000];
 
 export class OptionsMenuState extends MenuState {
 
 	init() {
 		this._fullscreen_item = new MultipleChoicesItem();
-		this._framerate_item = new MultipleChoicesItem();
 		this._colorblind_item = new MultipleChoicesItem();
 		this._sound_level_item = new MultipleChoicesItem();
 		this._music_level_item = new MultipleChoicesItem();
 		this._quit_item = new BasicItem();
-		this._items = [this._fullscreen_item, this._framerate_item, this._colorblind_item,
+		this._items = [this._fullscreen_item, this._colorblind_item,
 			this._sound_level_item, this._music_level_item, this._quit_item];
 	}
 
@@ -59,11 +57,8 @@ export class OptionsMenuState extends MenuState {
 		const left_of = (name) => x + CL_Integer_to_int("menu_options/" + name + "/left", gfx);
 		const yes_no = ["item-no", "item-yes"];
 		const levels = Array.from({ length: 11 }, (v, i) => "sound_level/" + to_string(i));
-		const framerates = ["30", "40", "50", "60", "80", "100", "no-limit"]
-			.map((name) => "framerate-choices/" + name);
 
 		set_item(this._fullscreen_item, "fullscreen", yes_no, left_of("fullscreen-choices"));
-		set_item(this._framerate_item, "framerate", framerates, left_of("framerate-choices"));
 		set_item(this._colorblind_item, "colorblind", yes_no, left_of("colorblind-choices"));
 		set_item(this._sound_level_item, "sound", levels, left_of("sound") + 250);
 		set_item(this._music_level_item, "music", levels, left_of("music") + 250);
@@ -75,8 +70,6 @@ export class OptionsMenuState extends MenuState {
 		const p_pref = pref_get_instance();
 		this.toggle_screen();
 		this._colorblind_item.set_current_choice(p_pref.colorblind ? ITEM_YES : ITEM_NO);
-		const framerate = FRAMERATES.findIndex((fps) => p_pref.maxfps <= fps);
-		this._framerate_item.set_current_choice(framerate < 0 ? FRAMERATES.length - 1 : framerate);
 		this._sound_level_item.set_current_choice(Math.trunc(p_pref.sound_level / 10));
 		this._music_level_item.set_current_choice(Math.trunc(p_pref.music_level / 10));
 	}
@@ -113,13 +106,6 @@ export class OptionsMenuState extends MenuState {
 			p_pref.music_level = music_level;
 			g_audio_manager.set_music_volume(music_level / 100);
 			p_pref.write();
-		}
-
-		// Framerate limit
-		const maxfps = FRAMERATES[this._framerate_item.get_current_choice()];
-		if (maxfps != p_pref.maxfps) {
-			p_pref.maxfps = maxfps;
-			p_engine.refresh_framerate_limit();
 		}
 	}
 

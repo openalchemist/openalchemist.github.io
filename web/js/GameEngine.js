@@ -32,6 +32,7 @@ export const GAME_HEIGHT = 600;
 
 /** Longest time a frame can last, when the tab was hidden for instance */
 const MAX_DELTA_TIME = 100;
+const MAX_FPS = 60;
 
 /**
 * GameEngine class - controls the states
@@ -110,7 +111,7 @@ export class GameEngine {
 		const elapsed = now - this._last_time;
 
 		// Max framerate
-		if (elapsed < 1000 / pref_get_instance().maxfps - 2) return;
+		if (elapsed < 1000 / MAX_FPS - 2) return;
 		this._last_time = now;
 		p_resources.delta_time = Math.min(elapsed, MAX_DELTA_TIME);
 		this._count_frame(now);
@@ -261,10 +262,6 @@ export class GameEngine {
 		this._title_state.load_gfx(this._window.get_gc(), p_pref.skin);
 
 		p_pref.write();
-	}
-
-	refresh_framerate_limit() {
-		pref_get_instance().write();
 	}
 
 	get_fps() { return this._fps; }
