@@ -23,7 +23,8 @@ const STATE_APPEARING = 0;
 const STATE_ACTIVE = 1;
 const STATE_DISAPPEARING = 2;
 
-const APPEARING_SPEED = 0.003;
+/** Opacity gained or lost per millisecond : a menu fades in 200 ms */
+const APPEARING_SPEED = 0.005;
 
 export class MenuState extends GameState {
 
